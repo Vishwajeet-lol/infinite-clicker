@@ -96,12 +96,12 @@ import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstati
 
 // 1) Replace these placeholder values with your Firebase project's Web App config.
 const firebaseConfig = {
- apiKey: "AIzaSyCjNGh3OTXupfZ3z4LHjkosOaQSTB_Iguw",
- authDomain: "coinclickergg.firebaseapp.com",
- projectId: "coinclickergg",
- storageBucket: "coinclickergg.firebasestorage.app",
- messagingSenderId: "coinclickergg",
- appId: "1:927407166934:web:653f25f459b9abc7f50077"
+ apiKey: "PASTE_API_KEY_HERE",
+ authDomain: "PASTE_PROJECT_ID_HERE.firebaseapp.com",
+ projectId: "PASTE_PROJECT_ID_HERE",
+ storageBucket: "PASTE_PROJECT_ID_HERE.firebasestorage.app",
+ messagingSenderId: "PASTE_MESSAGING_SENDER_ID_HERE",
+ appId: "PASTE_APP_ID_HERE"
 };
 const configured = !Object.values(firebaseConfig).some(v=>String(v).includes("PASTE_"));
 const $=id=>document.getElementById(id);
@@ -157,7 +157,7 @@ $('logoutBtn').onclick=async()=>{if(auth&&user){await cloudSave(true);await sign
 $('guestBtn').onclick=()=>{guestMode=true;user=null;state=loadLocal();render();showAuth(false);$('accountLabel').textContent='Playing as guest';$('syncStatus').textContent='Guest progress saved on this device';$('logoutBtn').textContent='Log in';notify('Welcome! You can play without an account. 🎮')};
 $('saveBtn').onclick=()=>cloudSave(true);
 async function cloudSave(manual){if(!user||!db){if(guestMode){localSave();dirty=false;$('syncStatus').textContent='Guest progress saved on this device';if(manual)notify('Guest progress saved on this device.')}else if(manual)notify('Sign in to cloud-save your progress.');return}if(saveInFlight){dirty=true;return}saveInFlight=true;dirty=false;$('syncStatus').textContent='Saving to cloud…';try{await setDoc(doc(db,'users',user.uid),{game:'infinite-clicker',state:cleanState(state),updatedAt:serverTimestamp()});$('syncStatus').textContent='☁ Saved to cloud';if(manual)notify('Cloud save complete! ☁️')}catch(e){dirty=true;$('syncStatus').textContent='Save failed — check connection';if(manual)notify('Could not save: '+e.message)}finally{saveInFlight=false;if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(()=>cloudSave(false),1200)}}}
-async function loadCloud(u){$('syncStatus').textContent='Loading cloud save…';try{const snap=await getDoc(doc(db,'playerSaves',u.uid));if(snap.exists()){state=cleanState(snap.data().state);notify('Cloud progress loaded! ☁️')}else if(guestMode){state=cleanState(state);notify('Guest progress moved to your account! ☁️')}else{state=fresh();notify('New player profile created!')}guestMode=false;dirty=false;render();$('syncStatus').textContent='☁ Saved to cloud';if(!snap.exists())await cloudSave(false)}catch(e){$('syncStatus').textContent='Could not load cloud save';notify('Cloud load failed. Check Firestore rules.');console.error(e)}}
+async function loadCloud(u){$('syncStatus').textContent='Loading cloud save…';try{const snap=await getDoc(doc(db,'users',u.uid));if(snap.exists()){state=cleanState(snap.data().state);notify('Cloud progress loaded! ☁️')}else if(guestMode){state=cleanState(state);notify('Guest progress moved to your account! ☁️')}else{state=fresh();notify('New player profile created!')}guestMode=false;dirty=false;render();$('syncStatus').textContent='☁ Saved to cloud';if(!snap.exists())await cloudSave(false)}catch(e){$('syncStatus').textContent='Could not load cloud save';notify('Cloud load failed. Check Firestore rules.');console.error(e)}}
 async function start(){if(!configured){$('syncStatus').textContent='Guest mode available • cloud login needs setup';$('authError').textContent='You can play as a guest right now. Add Firebase configuration later to enable Google and email accounts.';state=loadLocal();render();showAuth(true);return}try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);await getRedirectResult(auth).catch(e=>{$('authError').textContent=friendlyError(e)});onAuthStateChanged(auth,async u=>{user=u;if(u){guestMode=guestMode||false;$('accountLabel').textContent=u.email||u.displayName||'Signed in';$('logoutBtn').textContent='Log out';showAuth(true);await loadCloud(u);showAuth(false)}else{if(guestMode)return;$('accountLabel').textContent='Not signed in';$('syncStatus').textContent='Choose guest play or sign in';$('logoutBtn').textContent='Log in';state=loadLocal();render();showAuth(true)}})}catch(e){$('authError').textContent='Firebase setup error: '+e.message;showAuth(true)}}
 setInterval(()=>{const gain=cps();if(gain>0&&(user||guestMode)){state.coins+=gain;state.total+=gain;checkAchievements();render();markDirty()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cloudSave(false)});
