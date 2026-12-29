@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07130d">
+<title>INFINITE CLICKER</title>
+<style>
+:root{--bg:#07130d;--panel:#102319;--green:#4cff88;--lime:#b6ff5c;--muted:#9db7a5;--line:#254b35}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b5734,#0b2014 45%,var(--bg) 80%);color:#effff3;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh;padding:20px}
+button,input{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}.wrap{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-size:clamp(22px,4vw,34px);font-weight:950;letter-spacing:1px}.brand span{color:var(--green)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.smallbtn{background:#173523;color:#dfffea;border:1px solid var(--line);padding:10px 13px;border-radius:11px;font-weight:750}.account{font-size:12px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{font-size:11px;color:var(--lime);margin-top:4px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(160deg,#142b1eeb,#0d1d14f5);border:1px solid var(--line);border-radius:22px;padding:21px;box-shadow:0 18px 50px #0005}.main{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:470px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:800}.balance{font-size:clamp(38px,7vw,64px);font-weight:950;letter-spacing:-2px;margin:8px 0 0}.coin-label{color:var(--lime);font-weight:850}.persec{color:var(--muted);margin:5px 0 24px}.coin-btn{width:205px;height:205px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#d7ff8a,#63ed75 38%,#17964b 75%,#09612f);box-shadow:0 12px 0 #075329,0 20px 45px #30ff7950,inset 0 5px 12px #ffffff80;display:grid;place-items:center;color:#07331a;font-size:80px;transition:transform .08s;user-select:none;position:relative}.coin-btn:active{transform:translateY(7px) scale(.97);box-shadow:0 5px 0 #075329,0 12px 25px #30ff7940}.coin-btn:after{content:"CLICK!";position:absolute;bottom:28px;font-size:12px;letter-spacing:2px;font-weight:1000}.hint{font-size:13px;color:var(--muted);margin:22px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;margin-top:24px}.stat{background:#0a1a11;border:1px solid #1d3d2a;border-radius:13px;padding:12px 8px}.stat b{display:block;font-size:19px;color:var(--lime)}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}.right{display:flex;flex-direction:column;gap:18px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.head h2{font-size:18px;margin:0}.head small{color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab{background:#0b1b12;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800}.tab.active{background:#1d5734;color:#dffff0;border-color:#398b55}.shop{display:grid;gap:9px}.item{display:flex;align-items:center;gap:10px;background:#0b1b12;border:1px solid #1d3d2a;border-radius:14px;padding:11px}.item-icon{font-size:26px;width:38px;text-align:center}.info{flex:1;min-width:0}.item-title{font-weight:850}.desc{font-size:11px;color:var(--muted);margin-top:3px}.owned{font-size:11px;color:var(--lime);font-weight:800}.buy{background:linear-gradient(135deg,#a9ff65,#3ee981);color:#082313;padding:10px 11px;border-radius:10px;font-size:12px;font-weight:950;min-width:90px}.achievements{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.achievement{background:#0b1b12;border:1px solid #1d3d2a;border-radius:13px;padding:11px;opacity:.48}.achievement.unlocked{opacity:1;border-color:#4b9d5e;background:#12301e}.achievement b{display:block;font-size:12px;margin:5px 0 2px}.achievement small{color:var(--muted);font-size:10px}.footer{text-align:center;color:#668b72;font-size:11px;margin:18px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d7ff8a;color:#082313;font-weight:900;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0008;transition:.25s;z-index:10;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.pop{position:fixed;pointer-events:none;font-weight:950;color:#caff7b;text-shadow:0 2px 8px #000;font-size:22px;animation:float .7s ease-out forwards}@keyframes float{to{transform:translateY(-65px);opacity:0}}
+/* Auth overlay */
+.overlay{position:fixed;inset:0;background:#020a06d9;backdrop-filter:blur(9px);z-index:20;display:grid;place-items:center;padding:18px;overflow:auto}.auth-card{width:min(440px,100%);background:linear-gradient(155deg,#173624,#0b1a11);border:1px solid #39754e;border-radius:22px;padding:24px;box-shadow:0 25px 90px #000b}.auth-logo{text-align:center;font-size:25px;font-weight:950;margin-bottom:5px}.auth-logo span{color:var(--green)}.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 20px}.auth-tabs{display:flex;background:#09160e;padding:4px;border-radius:11px;margin-bottom:16px}.auth-tabs button{flex:1;background:transparent;color:var(--muted);padding:10px;border-radius:8px;font-weight:800}.auth-tabs button.active{background:#205c37;color:#effff3}.field{display:block;color:#cce8d4;font-size:12px;font-weight:800;margin:12px 0 6px}.auth-card input{width:100%;padding:13px;border-radius:10px;border:1px solid #31563e;background:#07130d;color:white;outline:none}.auth-card input:focus{border-color:#64ed8a}.auth-primary,.google-btn{width:100%;padding:13px;border-radius:11px;font-weight:900;margin-top:14px}.auth-primary{background:linear-gradient(135deg,#a9ff65,#3ee981);color:#082313}.google-btn{background:#f5fff7;color:#14251a;margin-top:9px}.auth-note{font-size:11px;color:#9db7a5;line-height:1.5;margin-top:14px}.auth-error{color:#ff9c9c;font-size:12px;min-height:18px;margin-top:9px}.hidden{display:none!important}.signedout{color:#ffcf80;font-size:12px}@media(max-width:800px){body{padding:12px}.layout{grid-template-columns:1fr}.main{min-height:430px}.panel{padding:16px}.coin-btn{width:185px;height:185px}.top{align-items:flex-start}}@media(max-width:390px){.achievements{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div><div class="brand">INFINITE <span>CLICKER</span></div><div class="tag">Click • Upgrade • Dominate</div></div>
+ <div class="top-actions"><div><div class="account" id="accountLabel">Not signed in</div><div class="status" id="syncStatus">Sign in to sync progress</div></div><button class="smallbtn" id="saveBtn">Save</button><button class="smallbtn" id="logoutBtn">Log in</button></div>
+</header>
+<div class="layout">
+<section class="panel main">
+ <div class="eyebrow">YOUR COIN VAULT</div><div class="balance" id="coins">0</div><div class="coin-label">COINS</div><div class="persec"><span id="cpc">1</span> per click · <span id="cps">0</span> per second</div>
+ <button class="coin-btn" id="clicker" aria-label="Click to earn coins">🪙</button><p class="hint">Tap the coin to earn. Buy upgrades to grow faster.</p>
+ <div class="stats"><div class="stat"><b id="total">0</b><span>ALL-TIME COINS</span></div><div class="stat"><b id="clicks">0</b><span>CLICKS</span></div><div class="stat"><b id="level">1</b><span>LEVEL</span></div></div>
+</section>
+<div class="right">
+ <section class="panel"><div class="head"><h2>🛒 Upgrade Shop</h2><small>Build your empire</small></div><div class="tabs"><button class="tab active" data-tab="click">Click power</button><button class="tab" data-tab="auto">Auto generators</button></div><div class="shop" id="shop"></div></section>
+ <section class="panel"><div class="head"><h2>🏆 Achievements</h2><small id="achievementCount">0 / 8 unlocked</small></div><div class="achievements" id="achievements"></div></section>
+</div></div><div class="footer">Cloud saves are linked to your account. Sign in on another device to load your progress.</div>
+</div>
+<div class="overlay" id="authOverlay">
+ <div class="auth-card">
+  <div class="auth-logo">INFINITE <span>CLICKER</span></div><p class="auth-sub">Sign in to save your coins in the cloud.</p>
+  <div class="auth-tabs"><button id="loginTab" class="active">Log in</button><button id="signupTab">Create account</button></div>
+  <div id="emailForm"><label class="field" for="email">EMAIL</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"><label class="field" for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"><button class="auth-primary" id="emailAction">Log in with email</button></div>
+  <button class="google-btn" id="googleBtn">🌐 Continue with Google</button>
+  <button class="smallbtn" id="guestBtn" style="width:100%;margin-top:10px;padding:13px">▶ Play as guest — no account needed</button>
+  <div class="auth-error" id="authError"></div>
+  <p class="auth-note">Your account is managed by Firebase Authentication. Never share your password. Google sign-in may open a pop-up or redirect you back here.</p>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+// 1) Replace these placeholder values with your Firebase project's Web App config.
+const firebaseConfig = {
+ <script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyCjNGh3OTXupfZ3z4LHjkosOaQSTB_Iguw",
+    authDomain: "coinclickergg.firebaseapp.com",
+    projectId: "coinclickergg",
+    storageBucket: "coinclickergg.firebasestorage.app",
+    messagingSenderId: "927407166934",
+    appId: "1:927407166934:web:653f25f459b9abc7f50077"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+</script>
+};
+const configured = !Object.values(firebaseConfig).some(v=>String(v).includes("PASTE_"));
+const $=id=>document.getElementById(id);
+const clickUpgrades=[
+ {id:'finger',name:'Stronger Finger',desc:'+1 coin per click',icon:'👆',base:15,mult:1.55,power:1},
+ {id:'glove',name:'Power Glove',desc:'+5 coins per click',icon:'🧤',base:100,mult:1.7,power:5},
+ {id:'laser',name:'Coin Laser',desc:'+25 coins per click',icon:'🔋',base:850,mult:1.8,power:25},
+ {id:'quantum',name:'Quantum Tap',desc:'+100 coins per click',icon:'⚛️',base:6500,mult:1.9,power:100}
+];
+const autoUpgrades=[
+ {id:'intern',name:'Coin Intern',desc:'Generates 1 coin / sec',icon:'🧑‍💻',base:50,mult:1.6,rate:1},
+ {id:'bot',name:'Click Bot',desc:'Generates 6 coins / sec',icon:'🤖',base:350,mult:1.7,rate:6},
+ {id:'farm',name:'Coin Farm',desc:'Generates 30 coins / sec',icon:'🌱',base:2200,mult:1.8,rate:30},
+ {id:'reactor',name:'Green Reactor',desc:'Generates 150 coins / sec',icon:'☢️',base:15000,mult:1.9,rate:150}
+];
+const achievements=[
+ {id:'first',icon:'🟢',name:'First Coin',desc:'Earn your first coin',test:s=>s.total>=1},
+ {id:'clicker',icon:'👆',name:'Getting Clicky',desc:'Click 50 times',test:s=>s.clicks>=50},
+ {id:'hundred',icon:'💯',name:'Pocket Change',desc:'Earn 100 total coins',test:s=>s.total>=100},
+ {id:'thousand',icon:'💰',name:'Four Digits',desc:'Earn 1,000 total coins',test:s=>s.total>=1000},
+ {id:'million',icon:'🚀',name:'Coin Millionaire',desc:'Earn 1,000,000 total coins',test:s=>s.total>=1000000},
+ {id:'builder',icon:'🏗️',name:'Automation Nation',desc:'Own 10 auto generators',test:s=>autoUpgrades.reduce((n,u)=>n+s.owned[u.id],0)>=10},
+ {id:'upgrade',icon:'⚡',name:'Power Up',desc:'Buy 10 click upgrades',test:s=>clickUpgrades.reduce((n,u)=>n+s.owned[u.id],0)>=10},
+ {id:'level5',icon:'⭐',name:'Rising Star',desc:'Reach level 5',test:s=>s.level>=5}
+];
+const fresh=()=>({coins:0,total:0,clicks:0,owned:Object.fromEntries([...clickUpgrades,...autoUpgrades].map(u=>[u.id,0])),unlocked:[],level:1});
+let state=fresh(),tab='click',auth=null,db=null,user=null,guestMode=false,saveTimer=null,toastTimer=null,saveInFlight=false,dirty=false;
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+function fmt(n){if(n>=1e12)return(n/1e12).toFixed(2)+'T';if(n>=1e9)return(n/1e9).toFixed(2)+'B';if(n>=1e6)return(n/1e6).toFixed(2)+'M';if(n>=1e3)return(n/1e3).toFixed(1)+'K';return Math.floor(n).toLocaleString()}
+function cpc(){return 1+clickUpgrades.reduce((n,u)=>n+state.owned[u.id]*u.power,0)}
+function cps(){return autoUpgrades.reduce((n,u)=>n+state.owned[u.id]*u.rate,0)}
+function cost(u){return Math.floor(u.base*Math.pow(u.mult,state.owned[u.id]))}
+function calcLevel(){return Math.floor(Math.sqrt(state.total/250))+1}
+function cleanState(s){const base=fresh();return{coins:Math.max(0,Number(s?.coins)||0),total:Math.max(0,Number(s?.total)||0),clicks:Math.max(0,Number(s?.clicks)||0),owned:{...base.owned,...Object.fromEntries(Object.keys(base.owned).map(k=>[k,Math.max(0,Math.floor(Number(s?.owned?.[k])||0))]))},unlocked:Array.isArray(s?.unlocked)?s.unlocked.filter(id=>achievements.some(a=>a.id===id)):[],level:1}}
+function localSave(){try{localStorage.setItem('infiniteClickerGuestSave',JSON.stringify(cleanState(state)))}catch(e){}}
+function loadLocal(){try{const raw=localStorage.getItem('infiniteClickerGuestSave');return raw?cleanState(JSON.parse(raw)):fresh()}catch(e){return fresh()}}
+function markDirty(){dirty=true;if(guestMode&&!user){$('syncStatus').textContent='Guest progress saved on this device';localSave();dirty=false;return}$('syncStatus').textContent='Unsaved changes';clearTimeout(saveTimer);saveTimer=setTimeout(()=>cloudSave(false),1800)}
+function checkAchievements(){let got=false;for(const a of achievements){if(!state.unlocked.includes(a.id)&&a.test(state)){state.unlocked.push(a.id);got=true;notify('Achievement unlocked: '+a.name+' 🏆')}}if(got)markDirty()}
+function render(){state.level=calcLevel();$('coins').textContent=fmt(state.coins);$('total').textContent=fmt(state.total);$('clicks').textContent=fmt(state.clicks);$('level').textContent=state.level;$('cpc').textContent=fmt(cpc());$('cps').textContent=fmt(cps());renderShop();renderAchievements()}
+function renderShop(){const list=tab==='click'?clickUpgrades:autoUpgrades;$('shop').innerHTML=list.map(u=>{const price=cost(u),owned=state.owned[u.id];return `<div class="item"><div class="item-icon">${u.icon}</div><div class="info"><div class="item-title">${u.name}</div><div class="desc">${u.desc}</div><div class="owned">OWNED: ${owned}</div></div><button class="buy" data-buy="${u.id}" ${state.coins<price?'disabled':''}>🪙 ${fmt(price)}</button></div>`}).join('');$('shop').querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>buy(b.dataset.buy)))}
+function renderAchievements(){$('achievementCount').textContent=state.unlocked.length+' / '+achievements.length+' unlocked';$('achievements').innerHTML=achievements.map(a=>`<div class="achievement ${state.unlocked.includes(a.id)?'unlocked':''}"><div>${a.icon}</div><b>${a.name} ${state.unlocked.includes(a.id)?'✓':''}</b><small>${a.desc}</small></div>`).join('')}
+function buy(id){const u=[...clickUpgrades,...autoUpgrades].find(x=>x.id===id),price=cost(u);if(!u||state.coins<price)return;state.coins-=price;state.owned[id]++;checkAchievements();render();markDirty()}
+function earn(amount,x,y){state.coins+=amount;state.total+=amount;checkAchievements();render();markDirty();const p=document.createElement('div');p.className='pop';p.textContent='+'+fmt(amount);p.style.left=x+'px';p.style.top=y+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),750)}
+$('clicker').addEventListener('click',e=>{state.clicks++;earn(cpc(),e.clientX,e.clientY)});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));renderShop()}));
+function showAuth(show){$('authOverlay').classList.toggle('hidden',!show)}
+function setAuthMode(mode){const signup=mode==='signup';$('signupTab').classList.toggle('active',signup);$('loginTab').classList.toggle('active',!signup);$('emailAction').textContent=signup?'Create account':'Log in with email';$('password').autocomplete=signup?'new-password':'current-password';$('authError').textContent=''}
+$('loginTab').onclick=()=>setAuthMode('login');$('signupTab').onclick=()=>setAuthMode('signup');
+function friendlyError(e){const map={'auth/email-already-in-use':'That email already has an account. Log in instead.','auth/invalid-email':'Please enter a valid email address.','auth/weak-password':'Use a password with at least 6 characters.','auth/invalid-credential':'Email or password is incorrect.','auth/user-not-found':'No account found. Create an account first.','auth/popup-blocked':'Pop-up blocked. Allow pop-ups or try Google sign-in again.','auth/unauthorized-domain':'Add this website domain in Firebase Authentication → Settings → Authorized domains.','auth/network-request-failed':'Network issue. Check your internet and try again.'};return map[e.code]||e.message||'Something went wrong. Please try again.'}
+$('emailAction').onclick=async()=>{if(!auth)return;const email=$('email').value.trim(),password=$('password').value,signup=$('signupTab').classList.contains('active');$('authError').textContent='';try{if(signup)await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password)}catch(e){$('authError').textContent=friendlyError(e)}};
+$('googleBtn').onclick=async()=>{if(!auth)return;const provider=new GoogleAuthProvider();$('authError').textContent='';try{await signInWithPopup(auth,provider)}catch(e){if(e.code==='auth/popup-blocked'){try{await signInWithRedirect(auth,provider)}catch(er){$('authError').textContent=friendlyError(er)}}else $('authError').textContent=friendlyError(e)}};
+$('logoutBtn').onclick=async()=>{if(auth&&user){await cloudSave(true);await signOut(auth)}else{showAuth(true)}};
+$('guestBtn').onclick=()=>{guestMode=true;user=null;state=loadLocal();render();showAuth(false);$('accountLabel').textContent='Playing as guest';$('syncStatus').textContent='Guest progress saved on this device';$('logoutBtn').textContent='Log in';notify('Welcome! You can play without an account. 🎮')};
+$('saveBtn').onclick=()=>cloudSave(true);
+async function cloudSave(manual){if(!user||!db){if(guestMode){localSave();dirty=false;$('syncStatus').textContent='Guest progress saved on this device';if(manual)notify('Guest progress saved on this device.')}else if(manual)notify('Sign in to cloud-save your progress.');return}if(saveInFlight){dirty=true;return}saveInFlight=true;dirty=false;$('syncStatus').textContent='Saving to cloud…';try{await setDoc(doc(db,'playerSaves',user.uid),{game:'infinite-clicker',state:cleanState(state),updatedAt:serverTimestamp()});$('syncStatus').textContent='☁ Saved to cloud';if(manual)notify('Cloud save complete! ☁️')}catch(e){dirty=true;$('syncStatus').textContent='Save failed — check connection';if(manual)notify('Could not save: '+e.message)}finally{saveInFlight=false;if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(()=>cloudSave(false),1200)}}}
+async function loadCloud(u){$('syncStatus').textContent='Loading cloud save…';try{const snap=await getDoc(doc(db,'playerSaves',u.uid));if(snap.exists()){state=cleanState(snap.data().state);notify('Cloud progress loaded! ☁️')}else if(guestMode){state=cleanState(state);notify('Guest progress moved to your account! ☁️')}else{state=fresh();notify('New player profile created!')}guestMode=false;dirty=false;render();$('syncStatus').textContent='☁ Saved to cloud';if(!snap.exists())await cloudSave(false)}catch(e){$('syncStatus').textContent='Could not load cloud save';notify('Cloud load failed. Check Firestore rules.');console.error(e)}}
+async function start(){if(!configured){$('syncStatus').textContent='Guest mode available • cloud login needs setup';$('authError').textContent='You can play as a guest right now. Add Firebase configuration later to enable Google and email accounts.';state=loadLocal();render();showAuth(true);return}try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);await getRedirectResult(auth).catch(e=>{$('authError').textContent=friendlyError(e)});onAuthStateChanged(auth,async u=>{user=u;if(u){guestMode=guestMode||false;$('accountLabel').textContent=u.email||u.displayName||'Signed in';$('logoutBtn').textContent='Log out';showAuth(true);await loadCloud(u);showAuth(false)}else{if(guestMode)return;$('accountLabel').textContent='Not signed in';$('syncStatus').textContent='Choose guest play or sign in';$('logoutBtn').textContent='Log in';state=loadLocal();render();showAuth(true)}})}catch(e){$('authError').textContent='Firebase setup error: '+e.message;showAuth(true)}}
+setInterval(()=>{const gain=cps();if(gain>0&&user){state.coins+=gain;state.total+=gain;checkAchievements();render();markDirty()}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cloudSave(false)});
+window.addEventListener('beforeunload',()=>{if(guestMode)localSave();else if(dirty&&user)cloudSave(false)});
+setAuthMode('login');render();start();
+</script>
+</body>
+</html>
