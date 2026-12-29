@@ -11,6 +11,53 @@
 button,input{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.45;cursor:not-allowed}.wrap{max-width:1120px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.brand{font-size:clamp(22px,4vw,34px);font-weight:950;letter-spacing:1px}.brand span{color:var(--green)}.tag{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.smallbtn{background:#173523;color:#dfffea;border:1px solid var(--line);padding:10px 13px;border-radius:11px;font-weight:750}.account{font-size:12px;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status{font-size:11px;color:var(--lime);margin-top:4px}.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.panel{background:linear-gradient(160deg,#142b1eeb,#0d1d14f5);border:1px solid var(--line);border-radius:22px;padding:21px;box-shadow:0 18px 50px #0005}.main{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:470px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:800}.balance{font-size:clamp(38px,7vw,64px);font-weight:950;letter-spacing:-2px;margin:8px 0 0}.coin-label{color:var(--lime);font-weight:850}.persec{color:var(--muted);margin:5px 0 24px}.coin-btn{width:205px;height:205px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#d7ff8a,#63ed75 38%,#17964b 75%,#09612f);box-shadow:0 12px 0 #075329,0 20px 45px #30ff7950,inset 0 5px 12px #ffffff80;display:grid;place-items:center;color:#07331a;font-size:80px;transition:transform .08s;user-select:none;position:relative}.coin-btn:active{transform:translateY(7px) scale(.97);box-shadow:0 5px 0 #075329,0 12px 25px #30ff7940}.coin-btn:after{content:"CLICK!";position:absolute;bottom:28px;font-size:12px;letter-spacing:2px;font-weight:1000}.hint{font-size:13px;color:var(--muted);margin:22px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;margin-top:24px}.stat{background:#0a1a11;border:1px solid #1d3d2a;border-radius:13px;padding:12px 8px}.stat b{display:block;font-size:19px;color:var(--lime)}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px}.right{display:flex;flex-direction:column;gap:18px}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}.head h2{font-size:18px;margin:0}.head small{color:var(--muted)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tab{background:#0b1b12;color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800}.tab.active{background:#1d5734;color:#dffff0;border-color:#398b55}.shop{display:grid;gap:9px}.item{display:flex;align-items:center;gap:10px;background:#0b1b12;border:1px solid #1d3d2a;border-radius:14px;padding:11px}.item-icon{font-size:26px;width:38px;text-align:center}.info{flex:1;min-width:0}.item-title{font-weight:850}.desc{font-size:11px;color:var(--muted);margin-top:3px}.owned{font-size:11px;color:var(--lime);font-weight:800}.buy{background:linear-gradient(135deg,#a9ff65,#3ee981);color:#082313;padding:10px 11px;border-radius:10px;font-size:12px;font-weight:950;min-width:90px}.achievements{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.achievement{background:#0b1b12;border:1px solid #1d3d2a;border-radius:13px;padding:11px;opacity:.48}.achievement.unlocked{opacity:1;border-color:#4b9d5e;background:#12301e}.achievement b{display:block;font-size:12px;margin:5px 0 2px}.achievement small{color:var(--muted);font-size:10px}.footer{text-align:center;color:#668b72;font-size:11px;margin:18px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#d7ff8a;color:#082313;font-weight:900;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0008;transition:.25s;z-index:10;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.pop{position:fixed;pointer-events:none;font-weight:950;color:#caff7b;text-shadow:0 2px 8px #000;font-size:22px;animation:float .7s ease-out forwards}@keyframes float{to{transform:translateY(-65px);opacity:0}}
 /* Auth overlay */
 .overlay{position:fixed;inset:0;background:#020a06d9;backdrop-filter:blur(9px);z-index:20;display:grid;place-items:center;padding:18px;overflow:auto}.auth-card{width:min(440px,100%);background:linear-gradient(155deg,#173624,#0b1a11);border:1px solid #39754e;border-radius:22px;padding:24px;box-shadow:0 25px 90px #000b}.auth-logo{text-align:center;font-size:25px;font-weight:950;margin-bottom:5px}.auth-logo span{color:var(--green)}.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 20px}.auth-tabs{display:flex;background:#09160e;padding:4px;border-radius:11px;margin-bottom:16px}.auth-tabs button{flex:1;background:transparent;color:var(--muted);padding:10px;border-radius:8px;font-weight:800}.auth-tabs button.active{background:#205c37;color:#effff3}.field{display:block;color:#cce8d4;font-size:12px;font-weight:800;margin:12px 0 6px}.auth-card input{width:100%;padding:13px;border-radius:10px;border:1px solid #31563e;background:#07130d;color:white;outline:none}.auth-card input:focus{border-color:#64ed8a}.auth-primary,.google-btn{width:100%;padding:13px;border-radius:11px;font-weight:900;margin-top:14px}.auth-primary{background:linear-gradient(135deg,#a9ff65,#3ee981);color:#082313}.google-btn{background:#f5fff7;color:#14251a;margin-top:9px}.auth-note{font-size:11px;color:#9db7a5;line-height:1.5;margin-top:14px}.auth-error{color:#ff9c9c;font-size:12px;min-height:18px;margin-top:9px}.hidden{display:none!important}.signedout{color:#ffcf80;font-size:12px}@media(max-width:800px){body{padding:12px}.layout{grid-template-columns:1fr}.main{min-height:430px}.panel{padding:16px}.coin-btn{width:185px;height:185px}.top{align-items:flex-start}}@media(max-width:390px){.achievements{grid-template-columns:1fr}}
+
+/* Responsive polish for phones, tablets and desktop */
+html{ -webkit-text-size-adjust:100%; }
+body{ overflow-x:hidden; }
+button{ touch-action:manipulation; }
+.coin-btn{ touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+@media (max-width: 800px){
+  body{padding:clamp(10px,3vw,18px);padding-bottom:max(16px,env(safe-area-inset-bottom));}
+  .wrap{width:100%;max-width:680px;}
+  .top{align-items:center;flex-wrap:wrap;margin-bottom:14px;}
+  .top-actions{width:100%;justify-content:space-between;}
+  .account{max-width:52vw;}
+  .layout{grid-template-columns:minmax(0,1fr);gap:12px;}
+  .main{min-height:unset;padding:24px 16px;}
+  .right{gap:12px;}
+  .panel{border-radius:18px;padding:16px;}
+  .coin-btn{width:min(48vw,190px);height:min(48vw,190px);font-size:clamp(58px,16vw,76px);}
+  .stats{gap:7px;margin-top:20px;}
+  .stat{padding:10px 5px;}
+  .stat b{font-size:clamp(16px,4.5vw,19px);}
+  .stat span{font-size:9px;letter-spacing:.5px;}
+  .item{padding:10px;gap:8px;}
+  .buy{min-width:82px;padding:10px 8px;}
+  .auth-card{padding:20px;width:min(440px,100%);}
+}
+@media (max-width: 420px){
+  .brand{font-size:23px;}
+  .tag{font-size:9px;letter-spacing:1.4px;}
+  .smallbtn{padding:9px 10px;font-size:12px;}
+  .top-actions{gap:6px;}
+  .head{align-items:flex-start;flex-direction:column;gap:4px;}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;}
+  .tab{padding:10px 6px;}
+  .achievements{grid-template-columns:1fr 1fr;}
+  .achievement{padding:9px;}
+  .item-icon{width:30px;font-size:23px;}
+  .item-title{font-size:13px;}
+  .desc{font-size:10px;}
+  .buy{font-size:11px;min-width:76px;}
+  .footer{font-size:10px;line-height:1.5;padding:0 8px;}
+}
+@media (max-width: 340px){
+  .achievements{grid-template-columns:1fr;}
+  .account{max-width:44vw;}
+  .coin-btn{width:165px;height:165px;}
+}
+
 </style>
 </head>
 <body>
@@ -28,7 +75,7 @@ button,input{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity
 <div class="right">
  <section class="panel"><div class="head"><h2>🛒 Upgrade Shop</h2><small>Build your empire</small></div><div class="tabs"><button class="tab active" data-tab="click">Click power</button><button class="tab" data-tab="auto">Auto generators</button></div><div class="shop" id="shop"></div></section>
  <section class="panel"><div class="head"><h2>🏆 Achievements</h2><small id="achievementCount">0 / 8 unlocked</small></div><div class="achievements" id="achievements"></div></section>
-</div></div><div class="footer">Cloud saves are linked to your account. Sign in on another device to load your progress.</div>
+</div></div><div class="footer">Guest progress saves on this device. Sign in to sync your coins across devices.</div>
 </div>
 <div class="overlay" id="authOverlay">
  <div class="auth-card">
@@ -49,25 +96,12 @@ import {getFirestore,doc,getDoc,setDoc,serverTimestamp} from "https://www.gstati
 
 // 1) Replace these placeholder values with your Firebase project's Web App config.
 const firebaseConfig = {
- <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyCjNGh3OTXupfZ3z4LHjkosOaQSTB_Iguw",
-    authDomain: "coinclickergg.firebaseapp.com",
-    projectId: "coinclickergg",
-    storageBucket: "coinclickergg.firebasestorage.app",
-    messagingSenderId: "927407166934",
-    appId: "1:927407166934:web:653f25f459b9abc7f50077"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-</script>
+ apiKey: "PASTE_API_KEY_HERE",
+ authDomain: "PASTE_PROJECT_ID_HERE.firebaseapp.com",
+ projectId: "PASTE_PROJECT_ID_HERE",
+ storageBucket: "PASTE_PROJECT_ID_HERE.firebasestorage.app",
+ messagingSenderId: "PASTE_MESSAGING_SENDER_ID_HERE",
+ appId: "PASTE_APP_ID_HERE"
 };
 const configured = !Object.values(firebaseConfig).some(v=>String(v).includes("PASTE_"));
 const $=id=>document.getElementById(id);
@@ -122,10 +156,10 @@ $('googleBtn').onclick=async()=>{if(!auth)return;const provider=new GoogleAuthPr
 $('logoutBtn').onclick=async()=>{if(auth&&user){await cloudSave(true);await signOut(auth)}else{showAuth(true)}};
 $('guestBtn').onclick=()=>{guestMode=true;user=null;state=loadLocal();render();showAuth(false);$('accountLabel').textContent='Playing as guest';$('syncStatus').textContent='Guest progress saved on this device';$('logoutBtn').textContent='Log in';notify('Welcome! You can play without an account. 🎮')};
 $('saveBtn').onclick=()=>cloudSave(true);
-async function cloudSave(manual){if(!user||!db){if(guestMode){localSave();dirty=false;$('syncStatus').textContent='Guest progress saved on this device';if(manual)notify('Guest progress saved on this device.')}else if(manual)notify('Sign in to cloud-save your progress.');return}if(saveInFlight){dirty=true;return}saveInFlight=true;dirty=false;$('syncStatus').textContent='Saving to cloud…';try{await setDoc(doc(db,'playerSaves',user.uid),{game:'infinite-clicker',state:cleanState(state),updatedAt:serverTimestamp()});$('syncStatus').textContent='☁ Saved to cloud';if(manual)notify('Cloud save complete! ☁️')}catch(e){dirty=true;$('syncStatus').textContent='Save failed — check connection';if(manual)notify('Could not save: '+e.message)}finally{saveInFlight=false;if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(()=>cloudSave(false),1200)}}}
+async function cloudSave(manual){if(!user||!db){if(guestMode){localSave();dirty=false;$('syncStatus').textContent='Guest progress saved on this device';if(manual)notify('Guest progress saved on this device.')}else if(manual)notify('Sign in to cloud-save your progress.');return}if(saveInFlight){dirty=true;return}saveInFlight=true;dirty=false;$('syncStatus').textContent='Saving to cloud…';try{await setDoc(doc(db,'users',user.uid),{game:'infinite-clicker',state:cleanState(state),updatedAt:serverTimestamp()});$('syncStatus').textContent='☁ Saved to cloud';if(manual)notify('Cloud save complete! ☁️')}catch(e){dirty=true;$('syncStatus').textContent='Save failed — check connection';if(manual)notify('Could not save: '+e.message)}finally{saveInFlight=false;if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(()=>cloudSave(false),1200)}}}
 async function loadCloud(u){$('syncStatus').textContent='Loading cloud save…';try{const snap=await getDoc(doc(db,'playerSaves',u.uid));if(snap.exists()){state=cleanState(snap.data().state);notify('Cloud progress loaded! ☁️')}else if(guestMode){state=cleanState(state);notify('Guest progress moved to your account! ☁️')}else{state=fresh();notify('New player profile created!')}guestMode=false;dirty=false;render();$('syncStatus').textContent='☁ Saved to cloud';if(!snap.exists())await cloudSave(false)}catch(e){$('syncStatus').textContent='Could not load cloud save';notify('Cloud load failed. Check Firestore rules.');console.error(e)}}
 async function start(){if(!configured){$('syncStatus').textContent='Guest mode available • cloud login needs setup';$('authError').textContent='You can play as a guest right now. Add Firebase configuration later to enable Google and email accounts.';state=loadLocal();render();showAuth(true);return}try{const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);await getRedirectResult(auth).catch(e=>{$('authError').textContent=friendlyError(e)});onAuthStateChanged(auth,async u=>{user=u;if(u){guestMode=guestMode||false;$('accountLabel').textContent=u.email||u.displayName||'Signed in';$('logoutBtn').textContent='Log out';showAuth(true);await loadCloud(u);showAuth(false)}else{if(guestMode)return;$('accountLabel').textContent='Not signed in';$('syncStatus').textContent='Choose guest play or sign in';$('logoutBtn').textContent='Log in';state=loadLocal();render();showAuth(true)}})}catch(e){$('authError').textContent='Firebase setup error: '+e.message;showAuth(true)}}
-setInterval(()=>{const gain=cps();if(gain>0&&user){state.coins+=gain;state.total+=gain;checkAchievements();render();markDirty()}},1000);
+setInterval(()=>{const gain=cps();if(gain>0&&(user||guestMode)){state.coins+=gain;state.total+=gain;checkAchievements();render();markDirty()}},1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')cloudSave(false)});
 window.addEventListener('beforeunload',()=>{if(guestMode)localSave();else if(dirty&&user)cloudSave(false)});
 setAuthMode('login');render();start();
